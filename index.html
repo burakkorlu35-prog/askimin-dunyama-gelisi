@@ -73,12 +73,17 @@
         margin: 10px 0 0;
         color: #ffbacb;
       }
+
+      a {
+        color: #ef8daf;
+      }
     </style>
   </head>
   <body>
     <main id="login">
       <h1>Askimin Dunyama Gelisi</h1>
       <p>Devam etmek icin sifreyi gir.</p>
+      <p><a href="./README.md">README dosyasini gor</a></p>
       <form id="login-form">
         <input id="password" type="password" autocomplete="current-password" aria-label="Sifre" required />
         <button type="submit">Gir</button>
@@ -105,7 +110,7 @@
         if (hash === passwordHash) {
           sessionStorage.setItem("siteUnlocked", "true");
           document.body.innerHTML =
-            "<main><h1>Askimin Dunyama Gelisi</h1><p>Hos geldin. Bu site artik yayinda.</p></main>";
+            '<main><h1>Askimin Dunyama Gelisi</h1><p>Hos geldin. Bu site artik yayinda.</p><p><a href="./README.md">README dosyasini gor</a></p></main>';
         } else {
           document.getElementById("error").textContent = "Sifre yanlis.";
         }
@@ -113,7 +118,7 @@
 
       if (sessionStorage.getItem("siteUnlocked") === "true") {
         document.body.innerHTML =
-          "<main><h1>Askimin Dunyama Gelisi</h1><p>Hos geldin. Bu site artik yayinda.</p></main>";
+          '<main><h1>Askimin Dunyama Gelisi</h1><p>Hos geldin. Bu site artik yayinda.</p><p><a href="./README.md">README dosyasini gor</a></p></main>';
       }
     </script>
   </body>
