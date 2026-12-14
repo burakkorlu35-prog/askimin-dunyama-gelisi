@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Askimin Dunyama Gelisi</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at top, #5a1f45, #130d20 58%, #090611);
+        color: #fff7fb;
+      }
+
+      main {
+        width: min(90%, 560px);
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2.2rem, 8vw, 4.5rem);
+        font-weight: 400;
+      }
+
+      p {
+        margin: 0 0 28px;
+        color: #dccbd5;
+        font-size: 1.1rem;
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+
+      input,
+      button {
+        width: 100%;
+        border-radius: 999px;
+        font: inherit;
+        padding: 14px 18px;
+      }
+
+      input {
+        border: 1px solid #a66e90;
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        text-align: center;
+      }
+
+      button {
+        border: 0;
+        background: #ef8daf;
+        color: #260d1b;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .error {
+        min-height: 24px;
+        margin: 10px 0 0;
+        color: #ffbacb;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="login">
+      <h1>Askimin Dunyama Gelisi</h1>
+      <p>Devam etmek icin sifreyi gir.</p>
+      <form id="login-form">
+        <input id="password" type="password" autocomplete="current-password" aria-label="Sifre" required />
+        <button type="submit">Gir</button>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+    </main>
+
+    <script>
+      const passwordHash = "e5e53c784d5d49de1cabb6e904bf3380026aadcb9769775a268dd304dd9aa2df";
+
+      async function sha256(value) {
+        const bytes = new TextEncoder().encode(value);
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(digest))
+          .map((byte) => byte.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      document.getElementById("login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const password = document.getElementById("password").value;
+        const hash = await sha256(password);
+
+        if (hash === passwordHash) {
+          sessionStorage.setItem("siteUnlocked", "true");
+          document.body.innerHTML =
+            "<main><h1>Askimin Dunyama Gelisi</h1><p>Hos geldin. Bu site artik yayinda.</p></main>";
+        } else {
+          document.getElementById("error").textContent = "Sifre yanlis.";
+        }
+      });
+
+      if (sessionStorage.getItem("siteUnlocked") === "true") {
+        document.body.innerHTML =
+          "<main><h1>Askimin Dunyama Gelisi</h1><p>Hos geldin. Bu site artik yayinda.</p></main>";
+      }
+    </script>
+  </body>
+</html>
